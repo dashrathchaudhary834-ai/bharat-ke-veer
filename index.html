@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071522">
+<title>BHARAT KE VEER | 3D Tribute</title>
+<style>
+:root{--saffron:#ff9933;--green:#138808;--ink:#071522;--gold:#f4d18a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,Arial,sans-serif;color:#fff;background:#06111c}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 35%,#18364a 0,#0a1d2b 45%,#040a11 100%)}
+header{position:absolute;z-index:5;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+.brand{font-weight:900;letter-spacing:.13em;font-size:clamp(14px,2vw,20px)}.brand span{color:var(--saffron)}
+.badge{border:1px solid #ffffff45;border-radius:30px;padding:8px 13px;font-size:12px;letter-spacing:.12em;color:#d8e7ef}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:105px 5vw 55px;position:relative}
+main:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06111ce8 0%,#06111c9c 42%,#06111c30 100%);z-index:1;pointer-events:none}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.content{position:relative;z-index:2;width:min(1100px,100%);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px}
+.copy{max-width:570px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.28em;font-weight:800}
+h1{font-size:clamp(42px,7vw,88px);line-height:.96;margin:18px 0;font-weight:950;letter-spacing:-.055em}
+h1 em{font-style:normal;color:var(--saffron)}.copy p{color:#c6d5df;line-height:1.75;font-size:clamp(14px,1.5vw,17px);max-width:490px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+button{cursor:pointer;border:0;border-radius:5px;padding:13px 19px;font-weight:800;letter-spacing:.06em}
+.primary{background:linear-gradient(100deg,var(--saffron),#ffc46b);color:#1a1a1a}.secondary{background:#ffffff12;border:1px solid #ffffff55;color:white}
+.flag{display:flex;width:150px;height:5px;margin-top:30px;border-radius:9px;overflow:hidden}.flag i{flex:1}.flag i:nth-child(1){background:var(--saffron)}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:var(--green)}
+.hint{font-size:11px;color:#9fb2bf;margin-top:12px}
+footer{position:absolute;z-index:3;bottom:17px;left:0;width:100%;text-align:center;color:#8295a2;font-size:10px;letter-spacing:.18em}
+@media(max-width:720px){.content{grid-template-columns:1fr}.copy{padding-top:10vh}main:before{background:linear-gradient(90deg,#06111ce8,#06111c9e)}#scene{opacity:.75}header{padding:15px 5vw}.badge{font-size:10px}h1{font-size:clamp(43px,14vw,70px)}}
+</style>
+</head>
+<body>
+<header><div class="brand">BHARAT <span>KE VEER</span></div><div class="badge">A TRIBUTE TO OUR HEROES</div></header>
+<main>
+<canvas id="scene" aria-label="Animated 3D tribute scene"></canvas>
+<section class="content">
+<div class="copy">
+<div class="eyebrow">COURAGE · DUTY · HONOUR</div>
+<h1> सलाम उन<br><em>वीरों को।</em></h1>
+<p>उन बहादुर जवानों को नमन, जो देश की सुरक्षा और सम्मान के लिए समर्पित हैं। उनका साहस, त्याग और सेवा हमें हमेशा प्रेरित करते हैं।</p>
+<div class="actions">
+<button class="primary" id="salute">जय हिंद 🇮🇳</button>
+<button class="secondary" id="motion">PAUSE ANIMATION</button>
+</div>
+<div class="flag"><i></i><i></i><i></i></div>
+<div class="hint">Drag to rotate · Scroll to zoom · Tap “जय हिंद” for a salute</div>
+</div>
+<div></div>
+</section>
+</main>
+<footer>BHARAT KE VEER · JAI HIND · JAI BHARAT</footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const canvas=document.querySelector('#scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x071522,10,28);
+const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(5,3.1,9);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(1.7,1.8,0);controls.minDistance=6;controls.maxDistance=14;controls.maxPolarAngle=Math.PI*.49;
+scene.add(new THREE.HemisphereLight(0xb9dfff,0x17220f,2));
+const key=new THREE.DirectionalLight(0xffd5a0,3.2);key.position.set(-4,8,6);key.castShadow=true;scene.add(key);
+const rim=new THREE.PointLight(0x3b9dca,30,18);rim.position.set(4,4,-3);scene.add(rim);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(9,80),new THREE.MeshStandardMaterial({color:0x102a35,roughness:.95}));ground.rotation.x=-Math.PI/2;ground.position.y=-.04;ground.receiveShadow=true;scene.add(ground);
+const mat=(c,rough=.75,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal});
+const olive=mat(0x536343),dark=mat(0x26352b),skin=mat(0xb9815c),black=mat(0x172027),gold=mat(0xd4a64c,.35,.55);
+const soldier=new THREE.Group();scene.add(soldier);soldier.position.set(1.5,0,0);
+function box(parent,w,h,d,material,x,y,z){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function sphere(parent,r,material,x,y,z,sx=1,sy=1,sz=1){let m=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;parent.add(m);return m}
+box(soldier,.9,1.15,.42,olive,0,2.05,0);
+box(soldier,.48,.34,.46,dark,0,2.7,0);
+sphere(soldier,.34,skin,0,3.05,0,.9,1.08,.9);
+sphere(soldier,.39,olive,0,3.31,0,1,.38,1);
+box(soldier,.72,.12,.48,dark,0,3.17,0);
+sphere(soldier,.09,skin,0,2.99,.29,.9,.55,.5);
+box(soldier,.22,.16,.08,gold,0,2.08,.23);
+for(const side of [-1,1]){
+ let arm=sphere(soldier,.18,olive,side*.58,2.18,0,1,2.6,1);arm.rotation.z=side*.15;
+ box(soldier,.24,.78,.25,dark,side*.16,.72,0);
+ box(soldier,.25,.12,.28,black,side*.16,.29,0);
+ sphere(soldier,.13,skin,side*.61,1.48,.02);
+}
+box(soldier,.17,.82,.19,dark,-.23,.72,0);box(soldier,.17,.82,.19,dark,.23,.72,0);
+box(soldier,.27,.16,.43,black,-.23,.22,.04);box(soldier,.27,.16,.43,black,.23,.22,.04);
+const pack=box(soldier,.62,.8,.28,dark,0,2.13,-.34);
+const flagGroup=new THREE.Group();scene.add(flagGroup);flagGroup.position.set(3.6,0,-.3);
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,4.4,12),gold);pole.position.y=2.2;pole.castShadow=true;flagGroup.add(pole);
+const flag=new THREE.Group();flag.position.set(.05,3.9,0);flagGroup.add(flag);
+const colors=[0xff9933,0xffffff,0x138808];
+colors.forEach((c,i)=>{let stripe=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.38),new THREE.MeshStandardMaterial({color:c,side:THREE.DoubleSide,roughness:.8}));stripe.position.set(.9,-.38*i,0);flag.add(stripe)});
+const chakra=new THREE.Mesh(new THREE.TorusGeometry(.105,.012,8,32),new THREE.MeshBasicMaterial({color:0x174a9c}));chakra.position.set(.9,-.38,0.012);flag.add(chakra);
+for(let i=0;i<90;i++){let s=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.018,6,6),new THREE.MeshBasicMaterial({color:i%2?0xffbd72:0x9cc9dd,transparent:true,opacity:.45}));s.position.set((Math.random()-.5)*13,Math.random()*5,(Math.random()-.5)*6-1);scene.add(s)}
+let running=true,salute=0;
+document.querySelector('#motion').onclick=()=>{running=!running;document.querySelector('#motion').textContent=running?'PAUSE ANIMATION':'PLAY ANIMATION'};
+document.querySelector('#salute').onclick=()=>{salute=1;document.querySelector('#salute').textContent='जय हिंद! 🇮🇳'};
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();if(running){flag.rotation.y=Math.sin(t*1.4)*.09;soldier.rotation.y=Math.sin(t*.35)*.045;flag.children.forEach((o,i)=>{if(o.geometry.type==='PlaneGeometry')o.rotation.y=Math.sin(t*2+i*.5)*.06});}if(salute>0){soldier.rotation.z=Math.sin(salute*Math.PI)*-.12;salute-=.018;if(salute<=0)soldier.rotation.z=0}controls.update();renderer.render(scene,camera)}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body></html>
